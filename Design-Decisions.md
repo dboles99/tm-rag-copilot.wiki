@@ -34,7 +34,7 @@ Five decisions shaped this project, and two of them record things that did not w
 
 **Choice.** Six pure string checks in `qa.py`. They are reproducible, fast, and need no model, and they cover the failures that break a shipped game: a lost placeholder, a lost tag, a changed number, an unapproved term.
 
-**Trade-off.** The rules know nothing about meaning. A translation can be wrong and pass, and [Evidence](Evidence) shows that the rules can also fail a correct one. The substring match in `required_terms()` treats `Health` inside `Health Potion` as a second required term, which is the single defect behind the only Qwen failure. Simple rules remain the right foundation, because that defect was easy to find and is easy to fix, which would not be true of a judge's opinion.
+**Trade-off.** The rules know nothing about meaning. A translation can be wrong and pass, and [Evidence](Evidence) shows that the rules can also fail a correct one. Until 2026-12-04 `required_terms()` matched by substring and treated `Health` inside `Health Potion` as a second required term, which was the single defect behind the only Qwen failure. Simple rules remain the right foundation, because that defect was easy to find and easy to fix, which would not be true of a judge's opinion.
 
 **What would change it.** A review stage for meaning would need a human or a judge model beside these rules, not in place of them.
 

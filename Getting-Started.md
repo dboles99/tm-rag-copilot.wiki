@@ -81,7 +81,7 @@ mkdir out
 .venv\Scripts\python -m tm_rag eval --k 1 3 5 10 --target-lang zh-CN --results out\zhcn.json
 ```
 
-The figures should match `results/eval_zhcn.json`, with an MRR of 0.6755 and a mock QA pass rate of 0.8293.
+The figures should match `results/eval_zhcn.json`, with an MRR of 0.6755 and a mock QA pass rate of 0.8537.
 
 Run the tests:
 
@@ -90,7 +90,7 @@ Run the tests:
 ```
 
 ```text
-57 passed
+70 passed
 ```
 
 ## Optional: a real model

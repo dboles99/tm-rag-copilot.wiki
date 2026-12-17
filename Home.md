@@ -14,7 +14,7 @@ tm-rag-copilot is a small, fully offline demo of retrieval-augmented translation
 | --- | --- |
 | **What it is** | A measured retrieval and translation pipeline over a translation memory (TMX) and term base (TBX) |
 | **Language** | Python 3.12, with fastembed, Qdrant in local mode, and pydantic |
-| **Tests** | 57 passed, run on 2026-11-06 on Windows with Python 3.12.10 |
+| **Tests** | 70 passed, run on 2026-12-17 on Windows with Python 3.12.10 |
 | **Status** | Demo on synthetic data. This repository makes no claim of deployment or production use |
 | **License** | Apache-2.0 |
 
@@ -36,12 +36,12 @@ All numbers come from the committed `results/*.json`, on 41 gold queries and 133
 
 | Configuration | recall@1 | recall@10 | MRR | QA pass (provider) |
 | --- | --- | --- | --- | --- |
-| Baseline | 0.5122 | 0.8049 | 0.6146 | 33 of 41, 80.5% (mock) |
-| zh-CN filter, the best retrieval | 0.5854 | 0.8293 | 0.6755 | 34 of 41, 82.9% (mock) |
-| Hybrid BM25 and RRF, kept as an option only | 0.5366 | 0.6585 | 0.5632 | 36 of 41, 87.8% (mock) |
-| Baseline retrieval with local Qwen | 0.5122 | 0.8049 | 0.6146 | 40 of 41, 97.6% (Qwen) |
+| Baseline | 0.5122 | 0.8049 | 0.6146 | 34 of 41, 82.9% (mock) |
+| zh-CN filter, the best retrieval | 0.5854 | 0.8293 | 0.6755 | 35 of 41, 85.4% (mock) |
+| Hybrid BM25 and RRF, kept as an option only | 0.5366 | 0.6585 | 0.5632 | 37 of 41, 90.2% (mock) |
+| Baseline retrieval with local Qwen | 0.5122 | 0.8049 | 0.6146 | 41 of 41, 100% (Qwen) |
 
-QA pass measures six mechanical checks and does not measure translation quality. The mock copies the nearest match and does not translate, and the data is invented for this repository. [Evidence](Evidence) explains what the 97.6% can and cannot support, including the fact that it is the highest score these rules allow on this gold set.
+QA pass measures six mechanical checks and does not measure translation quality. The mock copies the nearest match and does not translate, and the data is invented for this repository. [Evidence](Evidence) explains what the 41 of 41 can and cannot support, including the fact that the memory's own approved translations score the same. Figures published before 4 December 2026 were one item lower in every row, because a defect in the term check failed a correct translation; the check was fixed and the stored outputs were scored again.
 
 ## Pages
 
